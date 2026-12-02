@@ -12,7 +12,7 @@ import { apiRouter, jsonErrorHandler } from './server/api';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({ allowedHosts: ['*.vercel.app', 'localhost'] });
 
 app.use(express.json());
 app.use(cookieParser());
